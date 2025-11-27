@@ -1,0 +1,23 @@
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<h2>Mark Attendance</h2>
+<form method="POST">
+{% csrf_token %}
+<select name="student">
+{% for s in students %}
+<option value="{{s.id}}">{{s.name}}</option>
+{% endfor %}
+</select>
+
+<br><br>
+<input type="radio" name="status" value="Present" required> Present
+<input type="radio" name="status" value="Absent" required> Absent
+
+<br><br>
+<button>Save</button>
+</form>
+</body>
+</html>
